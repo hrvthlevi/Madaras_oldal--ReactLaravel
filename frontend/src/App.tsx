@@ -7,6 +7,9 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import BirdDetails from "./pages/BirdDetails";
+import Home from "./pages/Home";
+import Habitats from "./pages/Habitats";
+import HabitatDetails from "./pages/HabitatDetails";
 
 function App() {
   return (
@@ -15,9 +18,11 @@ function App() {
 
       <main className="mx-auto max-w-7xl px-5 py-8 md:px-8">
         <Routes>
-          <Route path="/" element={<BirdSpecies />} />
+          <Route path="/" element={<Home />} />
           <Route path="/madarak" element={<BirdSpecies />} />
           <Route path="/madarak/:slug" element={<BirdDetails />} />
+          <Route path="/elohelyek" element={<Habitats />} />
+          <Route path="/elohelyek/:slug" element={<HabitatDetails />} />
         </Routes>
       </main>
 
