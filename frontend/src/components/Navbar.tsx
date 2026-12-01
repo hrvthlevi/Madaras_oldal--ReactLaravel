@@ -14,6 +14,13 @@ function Navbar() {
           </a>
 
           <a
+            href="/madarak"
+            className="text-sm transition-colors hover:text-sage"
+          >
+            Madarak
+          </a>
+
+          <a
             href="/elohelyek"
             className="text-sm transition-colors hover:text-sage"
           >
@@ -31,4 +38,5 @@ function Navbar() {
     </nav>
   );
 }
+
 export default Navbar;

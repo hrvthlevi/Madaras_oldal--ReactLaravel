@@ -10,6 +10,8 @@ import BirdDetails from "./pages/BirdDetails";
 import Home from "./pages/Home";
 import Habitats from "./pages/Habitats";
 import HabitatDetails from "./pages/HabitatDetails";
+import Knowledge from "./pages/Knowledge";
+import ArticleDetails from "./pages/ArticleDetails";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
           <Route path="/madarak/:slug" element={<BirdDetails />} />
           <Route path="/elohelyek" element={<Habitats />} />
           <Route path="/elohelyek/:slug" element={<HabitatDetails />} />
+          <Route path="/tudastar" element={<Knowledge />} />
+          <Route path="/tudastar/:slug" element={<ArticleDetails />} />
         </Routes>
       </main>
 
