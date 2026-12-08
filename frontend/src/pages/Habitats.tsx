@@ -1,8 +1,26 @@
 
 import HabitatCard from "../components/HabitatCard";
-import { habitats } from "../data/habitats";
+import { useHabitats } from "../context/HabitatContext";
 
 function Habitats() {
+  const { habitats, isLoading, error } = useHabitats();
+
+  if (isLoading) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        Élőhelyek betöltése...
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        {error}
+      </section>
+    );
+  }
+
   return (
     <section className="py-12">
       <div className="mb-12">
@@ -20,9 +38,15 @@ function Habitats() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {habitats.map((habitat) => (
-          <HabitatCard key={habitat.slug} habitat={habitat} />
-        ))}
+        {habitats.length > 0 ? (
+          habitats.map((habitat) => (
+            <HabitatCard key={habitat.slug} habitat={habitat} />
+          ))
+        ) : (
+          <p className="col-span-full py-12 text-center text-text-secondary">
+            Jelenleg nem található élőhely.
+          </p>
+        )}
       </div>
     </section>
   );

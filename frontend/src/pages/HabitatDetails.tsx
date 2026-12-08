@@ -1,9 +1,27 @@
 
 import { Link, useParams } from "react-router-dom";
-import { habitats } from "../data/habitats";
+import { useHabitats } from "../context/HabitatContext";
 
 function HabitatDetails() {
   const { slug } = useParams();
+  const { habitats, isLoading, error } = useHabitats();
+
+  if (isLoading) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        Élőhely adatainak betöltése...
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        {error}
+      </section>
+    );
+  }
+
   const habitat = habitats.find((habitat) => habitat.slug === slug);
 
   if (!habitat) {
@@ -52,6 +70,7 @@ function HabitatDetails() {
             </div>
           )}
         </div>
+
         <div>
           <h1 className="font-display text-4xl font-semibold text-text-primary">
             {habitat.name}

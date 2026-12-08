@@ -12,31 +12,34 @@ import Habitats from "./pages/Habitats";
 import HabitatDetails from "./pages/HabitatDetails";
 import Knowledge from "./pages/Knowledge";
 import ArticleDetails from "./pages/ArticleDetails";
+import { HabitatProvider } from "./context/HabitatContext";
 
 function App() {
   return (
     <BrowserRouter>
-      <BirdProvider>
-        <Navbar />
+  <BirdProvider>
+    <HabitatProvider>
+      <Navbar />
 
-        <main className="mx-auto max-w-7xl px-5 py-8 md:px-8">
-          <Routes>
-            <Route path="/" element={<Home />} />
+      <main className="mx-auto max-w-7xl px-5 py-8 md:px-8">
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-            <Route path="/madarak" element={<BirdSpecies />} />
-            <Route path="/madarak/:slug" element={<BirdDetails />} />
+          <Route path="/madarak" element={<BirdSpecies />} />
+          <Route path="/madarak/:slug" element={<BirdDetails />} />
 
-            <Route path="/elohelyek" element={<Habitats />} />
-            <Route path="/elohelyek/:slug" element={<HabitatDetails />} />
+          <Route path="/elohelyek" element={<Habitats />} />
+          <Route path="/elohelyek/:slug" element={<HabitatDetails />} />
 
-            <Route path="/tudastar" element={<Knowledge />} />
-            <Route path="/tudastar/:slug" element={<ArticleDetails />} />
-          </Routes>
-        </main>
+          <Route path="/tudastar" element={<Knowledge />} />
+          <Route path="/tudastar/:slug" element={<ArticleDetails />} />
+        </Routes>
+      </main>
 
-        <Footer />
-      </BirdProvider>
-    </BrowserRouter>
+      <Footer />
+    </HabitatProvider>
+  </BirdProvider>
+</BrowserRouter>
   );
 }
 
