@@ -1,8 +1,11 @@
+
 import { Link, useParams } from "react-router-dom";
-import { birds } from "../data/birds";
+import { useBirds } from "../context/BirdContext";
 
 function BirdDetails() {
   const { slug } = useParams();
+  const { birds } = useBirds();
+
   const bird = birds.find((bird) => bird.slug === slug);
 
   if (!bird) {

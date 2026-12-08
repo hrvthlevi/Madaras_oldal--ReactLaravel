@@ -1,16 +1,21 @@
+
 import { useState } from "react";
 import BirdCard from "../components/BirdCard";
-import { birds } from "../data/birds";
+import { useBirds } from "../context/BirdContext";
 
 function BirdSpecies() {
+  const { birds } = useBirds();
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Összes madár");
+
   const filteredBirds = birds.filter(
     (bird) =>
       bird.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
       (selectedCategory === "Összes madár" ||
         bird.category === selectedCategory),
   );
+
   return (
     <section className="py-12">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -40,60 +45,25 @@ function BirdSpecies() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <button
-            onClick={() => setSelectedCategory("Összes madár")}
-            className={
-              selectedCategory === "Összes madár"
-                ? "rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-white transition-colors"
-                : "rounded-full border border-sand px-5 py-2.5 text-sm text-text-secondary transition-colors hover:border-sage hover:bg-mist hover:text-text-primary"
-            }
-          >
-            Összes madár
-          </button>
-
-          <button
-            onClick={() => setSelectedCategory("Erdei madarak")}
-            className={
-              selectedCategory === "Erdei madarak"
-                ? "rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-white transition-colors"
-                : "rounded-full border border-sand px-5 py-2.5 text-sm text-text-secondary transition-colors hover:border-sage hover:bg-mist hover:text-text-primary"
-            }
-          >
-            Erdei madarak
-          </button>
-
-          <button
-            onClick={() => setSelectedCategory("Vízi madarak")}
-            className={
-              selectedCategory === "Vízi madarak"
-                ? "rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-white transition-colors"
-                : "rounded-full border border-sand px-5 py-2.5 text-sm text-text-secondary transition-colors hover:border-sage hover:bg-mist hover:text-text-primary"
-            }
-          >
-            Vízi madarak
-          </button>
-
-          <button
-            onClick={() => setSelectedCategory("Városi madarak")}
-            className={
-              selectedCategory === "Városi madarak"
-                ? "rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-white transition-colors"
-                : "rounded-full border border-sand px-5 py-2.5 text-sm text-text-secondary transition-colors hover:border-sage hover:bg-mist hover:text-text-primary"
-            }
-          >
-            Városi madarak
-          </button>
-
-          <button
-            onClick={() => setSelectedCategory("Ragadozó madarak")}
-            className={
-              selectedCategory === "Ragadozó madarak"
-                ? "rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-white transition-colors"
-                : "rounded-full border border-sand px-5 py-2.5 text-sm text-text-secondary transition-colors hover:border-sage hover:bg-mist hover:text-text-primary"
-            }
-          >
-            Ragadozó madarak
-          </button>
+          {[
+            "Összes madár",
+            "Erdei madarak",
+            "Vízi madarak",
+            "Városi madarak",
+            "Ragadozó madarak",
+          ].map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={
+                selectedCategory === category
+                  ? "rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-white transition-colors"
+                  : "rounded-full border border-sand px-5 py-2.5 text-sm text-text-secondary transition-colors hover:border-sage hover:bg-mist hover:text-text-primary"
+              }
+            >
+              {category}
+            </button>
+          ))}
         </div>
 
         <div className="mt-8 flex items-center justify-between">
