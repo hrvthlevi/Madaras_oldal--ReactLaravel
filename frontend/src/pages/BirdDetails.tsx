@@ -4,7 +4,23 @@ import { useBirds } from "../context/BirdContext";
 
 function BirdDetails() {
   const { slug } = useParams();
-  const { birds } = useBirds();
+  const { birds, isLoading, error } = useBirds();
+
+  if (isLoading) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        Madár adatainak betöltése...
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        {error}
+      </section>
+    );
+  }
 
   const bird = birds.find((bird) => bird.slug === slug);
 
@@ -39,7 +55,7 @@ function BirdDetails() {
       </Link>
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center">
-        {/* kep */}
+        {/* kép */}
         <div className="overflow-hidden rounded-2xl bg-mist">
           {bird.image ? (
             <img

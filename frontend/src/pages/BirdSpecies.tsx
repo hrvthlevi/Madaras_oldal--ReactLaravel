@@ -4,7 +4,7 @@ import BirdCard from "../components/BirdCard";
 import { useBirds } from "../context/BirdContext";
 
 function BirdSpecies() {
-  const { birds } = useBirds();
+  const { birds, isLoading, error } = useBirds();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Összes madár");
@@ -15,6 +15,22 @@ function BirdSpecies() {
       (selectedCategory === "Összes madár" ||
         bird.category === selectedCategory),
   );
+
+  if (isLoading) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        Madarak betöltése...
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-12 text-center text-text-secondary">
+        {error}
+      </section>
+    );
+  }
 
   return (
     <section className="py-12">
@@ -99,3 +115,4 @@ function BirdSpecies() {
 }
 
 export default BirdSpecies;
+  
